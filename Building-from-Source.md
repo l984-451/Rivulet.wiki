@@ -1,0 +1,97 @@
+# Building from Source
+
+You need Xcode 27.2 and a copy of one secrets file. A real Apple TV helps. Everything else is in the repo.
+
+## Requirements
+
+- Xcode 27.2. That's the version pinned in `codemagic.yaml` (`xcode: 27.2`), and the GitHub build checks read the same pin. Keep your local Xcode on it. An older compiler can fail to type-check expressions a newer one accepts, so a mismatch passes locally and breaks CI.
+- tvOS 26 or later. The deployment target is 26.0 and must not be raised: the embedded FFmpeg frameworks declare a minimum OS of 26.0.
+- Full Xcode. Command Line Tools alone won't build it.
+- Swift packages resolve on first open. AetherEngine (the player) is an upstream dependency pinned to an exact version, and FFmpeg and libdovi come in through it.
+
+## Setup
+
+Copy the secrets template once. Placeholder values are fine if you don't need Sentry crash reporting to work.
+
+```bash
+cp RivuletCore/Config/Secrets.swift.template RivuletCore/Config/Secrets.swift
+open Rivulet.xcodeproj
+```
+
+The file is gitignored and both the tvOS and iOS targets need it to compile. The template holds only the Sentry DSN.
+
+Files are picked up from disk by folder, so you never add a file to the project by hand.
+
+## Schemes
+
+| Scheme | App | Destination |
+|---|---|---|
+| `Rivulet` | Apple TV | tvOS Simulator or a real Apple TV |
+| `Rivulet iOS` | iPhone and iPad | `generic/platform=iOS` is the usual compile check |
+| `Rivulet Mac` | Mac (macOS 26+) | `platform=macOS,arch=arm64` |
+
+```bash
+# tvOS
+xcodebuild -scheme Rivulet -destination 'platform=tvOS Simulator,name=Apple TV' build
+
+# Mac
+xcodebuild -project Rivulet.xcodeproj -scheme "Rivulet Mac" \
+  -destination 'platform=macOS,arch=arm64' build CODE_SIGNING_ALLOWED=NO
+
+# Unit tests (tvOS; there is no test scheme for iOS or Mac)
+xcodebuild test -scheme Rivulet -destination 'platform=tvOS Simulator,name=Apple TV'
+```
+
+If the simulator name doesn't resolve on your machine, use the simulator's id in the destination instead.
+
+## Code layout
+
+- `Rivulet/` is the tvOS app.
+- `RivuletiOS/` is the iPhone and iPad app.
+- `RivuletMac/` is the Mac app.
+- `RivuletCore/` is shared by all three. It contains server and API behavior, rules and non-UI state, and it must have no `#if os(...)`.
+- `TopShelfExtension/` and `AssetPackExtension/` are the Top Shelf and speech model downloader extensions.
+
+The app folders hold UI. Anything that decides how Plex, Jellyfin, Emby or IPTV behave belongs in `RivuletCore/`, so a fix there helps every app. The primary tvOS screens are UIKit, so don't add SwiftUI to them. `CLAUDE.md` at the repo root has the full architecture notes, including rules learned the hard way.
+
+## Running on an Apple TV
+
+Pair your Apple TV in Xcode (Window > Devices and Simulators), pick it as the destination, and run the `Rivulet` scheme. Please test on the real thing. The simulator is close, but it doesn't match the Apple TV for focus behavior, remote input, performance or HDR. Don't call a focus or remote change fixed from simulator testing alone.
+
+## SwiftLint
+
+Every stock rule is off. SwiftLint here only runs five project rules:
+
+1. No SwiftUI import on a UIKit surface.
+2. No `UIHostingController` in a cell.
+3. No UIKit context menus on tvOS (they don't work on tvOS 26).
+4. No `#if os(...)` in `RivuletCore/`.
+5. No UI text that isn't localizable.
+
+Run it with:
+
+```bash
+swiftlint lint --strict
+```
+
+or with the Docker image `ghcr.io/realm/swiftlint:0.65.0`. A pull request check runs the same thing. A clean run doesn't mean you followed the architecture rules, since some folders are outside the linter's view. Read `CLAUDE.md`.
+
+## Contributing
+
+I welcome contributions from any level of developer, and from LLMs as long as the output has been checked and tested by a person.
+
+- Build and test on an actual Apple TV.
+- Features are built for both apps and for each server type the app supports (Plex, Jellyfin and Emby), unless there's a written exception: Photos are tvOS only, Downloads are iOS only, and the watchlist is Plex only.
+- Rivulet is opinionated, so if you're planning something big, open an issue first. A good patch can still be declined if it doesn't fit.
+- Keep commit messages short and plain. The repo is public.
+- By submitting a pull request, you agree to license your contribution under the same terms as Rivulet.
+
+## License
+
+Rivulet uses the [PolyForm Noncommercial License 1.0.0](https://github.com/l984-451/Rivulet/blob/main/LICENSE). You can clone it, run it, modify it, share it and contribute back for personal, educational, research, hobby or other noncommercial use. You can't sell it, charge for access to it, or bundle it or anything derived from it into a paid app, product or service. Anything derived from this code inherits the same restriction.
+
+Third-party components keep their own licenses. FFmpeg is included under LGPL-2.1+ and libdovi under MIT. See the LICENSE file for details.
+
+Rivulet is not affiliated with or endorsed by Plex, Inc., the Jellyfin project, or Emby LLC.
+
+To report a bug in a build you made, see [Reporting Bugs](Reporting-Bugs).
