@@ -1,5 +1,7 @@
 # Rivulet
 
+> I wrote this wiki with AI help, working from Rivulet's source code and checked against it. If something here doesn't match the app, please [open an issue](https://github.com/l984-451/Rivulet/issues).
+
 Rivulet is a free, open source media app built for Apple TV first. It plays from Plex, Jellyfin and Emby, runs Live TV from several kinds of source, and also has iPhone, iPad and Mac versions. I care a lot about speed and simplicity, and this wiki covers setup, settings, how tos and the questions people ask most.
 
 - App Store: https://apps.apple.com/us/app/rivulet-for-plex/id6756892857
