@@ -49,7 +49,16 @@ Rivulet uses the caption settings on your Apple TV (Settings, Accessibility, Sub
 
 The player's Subtitles menu has a Style row that switches between the caption styles on your Apple TV. It changes the style for the whole system, same as in Settings. The row is missing if your Apple TV has only one style. Rivulet has no caption style settings of its own.
 
-If you turn on Show When Muted in Apple TV's Accessibility settings, Rivulet shows subtitles while the TV is muted and puts things back when you unmute (when the video plays directly). Your saved subtitle setting stays as it was, and a track you pick yourself while muted wins.
+If you turn on Show When Muted in the Apple TV's Automatic Subtitles settings, Rivulet shows subtitles while the TV is muted and puts things back when you unmute (when the video plays directly). Your saved subtitle setting stays as it was, and a track you pick yourself while muted wins.
+
+Show on Skip Back, in the same section, turns subtitles on for a moment after you skip back up to 30 seconds, and off again once playback passes where you were. It is on by default. Turn it off there if you don't want it; Rivulet has no switch of its own for it.
+
+Where to find those switches depends on your tvOS version. Apple moved them in tvOS 27:
+
+| tvOS | Automatic Subtitles (Show When Muted, Show on Skip Back) |
+|------|-----------------------------------------------------------|
+| 27 | Settings > Accessibility > Subtitles and Captioning |
+| 26 | Settings > Video and Audio |
 
 ## In the player
 

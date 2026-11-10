@@ -148,9 +148,15 @@ Size, color and edge style come from the Apple TV's Subtitles and Captioning set
 
 ASS/SSA subtitles are drawn with their own styling while your Apple TV caption style lets video override text color, font and font size, which is the default. If you changed any of those so your own caption style wins, Rivulet falls back to plain captions in your system style, keeping positions and dropping drawings. Allow all three again to get the original look.
 
+### Subtitles turn on when I skip back
+
+That is the Apple TV setting Show on Skip Back, which Rivulet follows like Apple's own player. Turn it off on tvOS 27 in Settings > Accessibility > Subtitles and Captioning > Automatic Subtitles, or on tvOS 26 in Settings > Video and Audio > Automatic Subtitles ([#606](https://github.com/l984-451/Rivulet/issues/606)).
+
+Before 1.3.0 (125), those subtitles could stay on after a scrub, a skip forward or an intro skip, and you had to turn them off by hand ([#595](https://github.com/l984-451/Rivulet/issues/595)). Now they turn off on their own.
+
 ### Some subtitle problems are known
 
-Hebrew and other right-to-left subtitles ([#468](https://github.com/l984-451/Rivulet/issues/468), [#513](https://github.com/l984-451/Rivulet/issues/513)), the Uniform edge style making letters thin ([#422](https://github.com/l984-451/Rivulet/issues/422)) and subtitles staying on after skipping back ([#595](https://github.com/l984-451/Rivulet/issues/595)) are open. If yours matches, add to the issue.
+Hebrew and other right-to-left subtitles ([#468](https://github.com/l984-451/Rivulet/issues/468), [#513](https://github.com/l984-451/Rivulet/issues/513)) and the Uniform edge style making letters thin ([#422](https://github.com/l984-451/Rivulet/issues/422)) are open. If yours matches, add to the issue.
 
 ## Live TV
 

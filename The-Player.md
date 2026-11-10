@@ -95,7 +95,7 @@ Settings > Playback > Remote has two rows:
 | Skip Forward | 5, 10, 15, 30 or 60 seconds | 30 seconds |
 | Skip Back | 5, 10, 15, 30 or 60 seconds | Follows Skip Forward until you set it |
 
-These are what a single tap of Right or Left does. After you skip back, subtitles turn on briefly so you can catch what was said. That follows the tvOS setting Show on Skip Back (Settings > Video and Audio > Automatic Subtitles, on by default) and covers skips back of up to 30 seconds in total.
+These are what a single tap of Right or Left does. After you skip back, subtitles turn on briefly so you can catch what was said. That follows the Apple TV setting Show on Skip Back, which is on by default, and covers skips back of up to 30 seconds in total. Playing past the point you skipped back from, skipping forward past it, scrubbing or skipping an intro turns them off again. To stop it, turn off Show on Skip Back: on tvOS 27 it is in Settings > Accessibility > Subtitles and Captioning > Automatic Subtitles, and on tvOS 26 in Settings > Video and Audio > Automatic Subtitles.
 
 ## Skip Intro, Skip Credits and the other skip buttons
 
