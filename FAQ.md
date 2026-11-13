@@ -68,11 +68,11 @@ That is expected. Apple TV can't bitstream audio, so everything goes through tvO
 
 Atmos carried in E-AC3 (the streaming kind) reaches an Atmos receiver or soundbar as Dolby MAT. Which format goes out also depends on the audio settings on your Apple TV.
 
-TrueHD Atmos and DTS:X soundtracks play as lossless 7.1 without height channels. I had a Height Speakers setting that rendered those into a 5.1.2 or 5.1.4 layout. I removed it in build 122 because of licensing uncertainty, and it hasn't come back ([#493](https://github.com/l984-451/Rivulet/issues/493)).
+TrueHD Atmos and DTS:X soundtracks play as lossless 7.1 without height channels. I had a Height Speakers setting that rendered those into a 5.1.2 or 5.1.4 layout. I removed it in build 122 because of licensing uncertainty, and it hasn't come back ([#493](https://github.com/l984-451/Rivulet/issues/493)). You can build it into your own copy: see [Full Dolby Vision FEL and height audio](Building-from-Source#full-dolby-vision-fel-and-height-audio).
 
 ### Why did Dolby Vision FEL disappear and come back?
 
-I removed Profile 7 FEL in build 122 for the same licensing reason. It came back in 1.2.0 (124), using a different method in AetherEngine 7.61.0 ([#446](https://github.com/l984-451/Rivulet/issues/446), [#577](https://github.com/l984-451/Rivulet/issues/577)). It keeps most of the enhancement layer's picture, but fine detail and grain from that layer are lost, so it is not identical to the old method. There is no setting for it.
+I removed Profile 7 FEL in build 122 for the same licensing reason. It came back in 1.2.0 (124), using a different method in AetherEngine 7.61.0 ([#446](https://github.com/l984-451/Rivulet/issues/446), [#577](https://github.com/l984-451/Rivulet/issues/577)). It keeps most of the enhancement layer's picture, but fine detail and grain from that layer are lost, so it is not identical to the old method. There is no setting for it. The old method, with both layers composed, can be built into your own copy: see [Full Dolby Vision FEL and height audio](Building-from-Source#full-dolby-vision-fel-and-height-audio).
 
 ### How does Dolby Vision work in Rivulet?
 

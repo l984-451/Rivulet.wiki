@@ -44,6 +44,45 @@ xcodebuild test -scheme Rivulet -destination 'platform=tvOS Simulator,name=Apple
 
 If the simulator name doesn't resolve on your machine, use the simulator's id in the destination instead.
 
+## Full Dolby Vision FEL and height audio
+
+Two playback features stay out of the App Store build because of patent licensing uncertainty. You can build them into a copy for your own Apple TV. Every build I publish leaves them off, and I can't help much with a problem that only happens in a self-built copy, so check the App Store build before you report a bug.
+
+| Flag | What you get |
+|---|---|
+| `--fel` | Dolby Vision profile 7 FEL plays with both layers composed on a Dolby Vision TV, fine detail and grain included. Settings > Playback > Dolby Vision FEL appears, on by default. Profile 5 titles also get scrub previews when the server has none. |
+| `--height-audio` | TrueHD Atmos and DTS:X keep their height channels. Pick your speaker layout in Settings > Playback > Height Speakers, from 5.1.2 up to 9.1.6. It stays Off until you pick one. |
+
+1. Do the [Setup](#setup) step above.
+2. Turn on the flags you want. Either one works alone.
+
+   ```bash
+   python3 Scripts/enthusiast-build.py --fel --height-audio
+   ```
+
+3. Build and run the `Rivulet` scheme on your Apple TV. With `--height-audio`, Xcode fetches one more package (LibTrueHD) the first time.
+
+The script only changes the engine's package traits in `Rivulet.xcodeproj/project.pbxproj`. Don't commit that change: CI refuses it.
+
+To update, put the project file back, pull, and run the script again:
+
+```bash
+python3 Scripts/enthusiast-build.py
+git checkout Rivulet.xcodeproj
+git pull
+python3 Scripts/enthusiast-build.py --fel --height-audio
+```
+
+Running the script with no flags is also how you go back to the App Store setup.
+
+What the full FEL route gives up, per title it plays:
+
+- No AirPlay video and no Picture in Picture.
+- Atmos in an E-AC3 track plays as its 5.1 or 7.1 bed, without the Atmos objects. Turn Dolby Vision FEL off for a title where that matters.
+- A FEL title too heavy to compose in real time, and any MEL title, plays the App Store way instead (converted to 8.1 with the enhancement layer folded in).
+
+The player's Details tab says which way a title went: Playing As reads "Dual Layer (FEL)" on the full route.
+
 ## Code layout
 
 - `Rivulet/` is the tvOS app.
