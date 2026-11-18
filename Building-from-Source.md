@@ -60,7 +60,8 @@ Two playback features stay out of the App Store build because of patent licensin
    python3 Scripts/enthusiast-build.py --fel --height-audio
    ```
 
-3. Build and run the `Rivulet` scheme on your Apple TV. With `--height-audio`, Xcode fetches one more package (LibTrueHD) the first time.
+3. Set the scheme to Release: Product > Scheme > Edit Scheme > Run > Build Configuration > Release. The scheme runs Debug by default, which is unoptimized and drops frames in lists and menus.
+4. Build and run the `Rivulet` scheme on your Apple TV. With `--height-audio`, Xcode fetches one more package (LibTrueHD) the first time.
 
 The script only changes the engine's package traits in `Rivulet.xcodeproj/project.pbxproj`. Don't commit that change: CI refuses it.
 
@@ -96,6 +97,8 @@ The app folders hold UI. Anything that decides how Plex, Jellyfin, Emby or IPTV 
 ## Running on an Apple TV
 
 Pair your Apple TV in Xcode (Window > Devices and Simulators), pick it as the destination, and run the `Rivulet` scheme. Please test on the real thing. The simulator is close, but it doesn't match the Apple TV for focus behavior, remote input, performance or HDR. Don't call a focus or remote change fixed from simulator testing alone.
+
+The scheme runs Debug, which is unoptimized and has the debugger attached. Judge smoothness or speed only on a Release build (set it under Edit Scheme > Run, or use Product > Profile).
 
 ## SwiftLint
 
