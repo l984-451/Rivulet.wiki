@@ -139,6 +139,7 @@ I welcome contributions from any level of developer, and from LLMs as long as th
 - Build and test on an actual Apple TV.
 - Features are built for both apps and for each server type the app supports (Plex, Jellyfin and Emby), unless there's a written exception: Photos are tvOS only, Downloads are iOS only, and the watchlist is Plex only.
 - Rivulet is opinionated, so if you're planning something big, open an issue first. A good patch can still be declined if it doesn't fit.
+- One change per pull request: a single fix or feature. Don't combine unrelated changes, even small ones. A PR that mixes several is much harder and slower to review, and one part I can't take holds up the rest.
 - Keep commit messages short and plain. The repo is public.
 - By submitting a pull request, you agree to license your contribution under the same terms as Rivulet.
 
