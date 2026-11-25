@@ -84,6 +84,20 @@ What the full FEL route gives up, per title it plays:
 
 The player's Details tab says which way a title went: Playing As reads "Dual Layer (FEL)" on the full route.
 
+## TMDB content
+
+Discover, title logos, cast for titles outside your library, actor bios and Insights all come from TMDB through a proxy that only answers the App Store app. A build you made can't pass that check, so those parts stay empty. Give the build your own free TMDB key to fill them:
+
+1. Make an account at [themoviedb.org](https://www.themoviedb.org) and copy either the API Key or the API Read Access Token from Settings > API.
+2. From the repo root, run:
+   ```bash
+   python3 Scripts/enthusiast-build.py --tmdb-key <your key>
+   ```
+   Add `--fel` or `--height-audio` to the same command if you use them: running the script without a flag turns that option back off, and the key is removed the same way.
+3. Build and run as usual. The app then asks TMDB directly with your key.
+
+The key goes into `RivuletCore/Config/TMDBKey.txt`, which git ignores, and sits in the built app as plain text. Don't share a build that has your key in it.
+
 ## Code layout
 
 - `Rivulet/` is the tvOS app.
