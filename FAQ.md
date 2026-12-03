@@ -72,7 +72,7 @@ TrueHD Atmos and DTS:X soundtracks play as lossless 7.1 without height channels.
 
 ### Why did Dolby Vision FEL disappear and come back?
 
-I removed Profile 7 FEL in build 122 for the same licensing reason. It came back in 1.2.0 (124), using a different method in AetherEngine 7.61.0 ([#446](https://github.com/l984-451/Rivulet/issues/446), [#577](https://github.com/l984-451/Rivulet/issues/577)). It keeps most of the enhancement layer's picture, but fine detail and grain from that layer are lost, so it is not identical to the old method. There is no setting for it. The old method, with both layers composed, can be built into your own copy: see [Full Dolby Vision FEL and height audio](Building-from-Source#full-dolby-vision-fel-and-height-audio).
+I removed Profile 7 FEL in build 122 for the same licensing reason. It came back in 1.2.0 (124), using a different method in AetherEngine 7.61.0 ([#446](https://github.com/l984-451/Rivulet/issues/446), [#577](https://github.com/l984-451/Rivulet/issues/577)). It keeps most of the enhancement layer's picture, but fine detail and grain from that layer are lost, so it is not identical to the old method. On a Dolby Vision TV, Settings > Playback > Dolby Vision lets you switch to plain profile 8.1 (Standard) or HDR10. The old method, with both layers composed, can be built into your own copy: see [Full Dolby Vision FEL and height audio](Building-from-Source#full-dolby-vision-fel-and-height-audio).
 
 ### How does Dolby Vision work in Rivulet?
 
@@ -88,7 +88,7 @@ Profile 5 also plays as Dolby Vision. HDR10, HDR10+ and HLG play as they are. Fo
 
 ### Can I turn Dolby Vision off or prefer HDR10+?
 
-Not today. A Samsung owner asked for it in [#538](https://github.com/l984-451/Rivulet/issues/538) and it is open.
+On a Dolby Vision TV, pick HDR10 in Settings > Playback > Dolby Vision. It plays every Dolby Vision title as HDR10. The setting doesn't show on a TV without Dolby Vision, and there is no option to prefer HDR10+ yet ([#538](https://github.com/l984-451/Rivulet/issues/538), open).
 
 ### Which video codecs play?
 

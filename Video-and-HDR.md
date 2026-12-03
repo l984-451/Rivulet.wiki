@@ -35,7 +35,7 @@ Profile 7 is the dual layer format used on 4K Blu-ray rips. Apple TV only handle
 
 Profile 7 comes in two kinds, MEL (minimal enhancement layer) and FEL (full enhancement layer). A FEL file carries extra picture information in its second layer. Rivulet folds most of that second layer into the main picture's tone curves, which Apple's decoder then applies. You keep most of the benefit. Fine detail and film grain from the enhancement layer are lost.
 
-There is no setting for any of this. On a Dolby Vision TV it happens automatically. The player's Details tab shows what is happening on a "Playing As" line: "Profile 8.1 (converted)", "Dolby Vision", "HDR10 Base Layer" or "SDR". "TV not confirmed" is added when the Apple TV sent Dolby Vision to a Dolby Vision TV but could not confirm the TV switched modes.
+On a Dolby Vision TV this happens automatically. To change it, go to Settings > Playback > Dolby Vision: FEL Curves is the default described above, Standard converts to profile 8.1 without the second layer, and HDR10 plays every Dolby Vision title as HDR10. A change applies from the next title. The player's Details tab shows what is happening on a "Playing As" line: "Profile 8.1 (converted)", "Dolby Vision", "HDR10 Base Layer" or "SDR". "TV not confirmed" is added when the Apple TV sent Dolby Vision to a Dolby Vision TV but could not confirm the TV switched modes.
 
 ### What happens without a Dolby Vision TV
 
@@ -45,7 +45,7 @@ Profile 8.2 files always play their SDR base layer.
 
 ### Panels that dislike Dolby Vision
 
-If you would rather have HDR10, you can set the Apple TV's output to HDR10 in its own Format setting (below). Rivulet has no setting that turns Dolby Vision off. People have asked for one and I have not decided on it yet.
+If you would rather have HDR10, pick HDR10 in Settings > Playback > Dolby Vision. You can also set the Apple TV's output to HDR10 in its own Format setting (below).
 
 ## Apple TV settings that matter
 

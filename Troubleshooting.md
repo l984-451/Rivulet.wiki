@@ -101,7 +101,7 @@ See [Video-and-HDR](Video-and-HDR).
 
 ### FEL looks different from before
 
-The old dual-layer method went away in build 122 and 1.2.0 (124) brought FEL back with a method that keeps most of the enhancement layer. Fine detail and grain from that layer are lost. The Details tab shows a Profile 7 title as Profile 8.1 (converted) in the Playing As row ([discussion 558](https://github.com/l984-451/Rivulet/discussions/558)). There isn't a setting to change it.
+The old dual-layer method went away in build 122 and 1.2.0 (124) brought FEL back with a method that keeps most of the enhancement layer. Fine detail and grain from that layer are lost. The Details tab shows a Profile 7 title as Profile 8.1 (converted) in the Playing As row ([discussion 558](https://github.com/l984-451/Rivulet/discussions/558)). To change it, see [Dolby Vision profile 7 and FEL](Video-and-HDR#dolby-vision-profile-7-and-fel).
 
 ### Some HDR10+ or Dolby Vision files look wrong on a Samsung TV
 
